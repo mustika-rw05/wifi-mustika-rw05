@@ -1,0 +1,32 @@
+WIFI KARANG TARUNA MUSTIKA — PAKET PEMBARUAN
+
+ISI PAKET
+1. wifi_payment_online.html — aplikasi utama untuk diunggah ke GitHub.
+2. supabase_wifi_payment.sql — skema dan migrasi Supabase.
+3. PETUNJUK-PENGATURAN.txt — petunjuk pemasangan.
+
+FITUR
+- Menu pelanggan dipisah menjadi Pelanggan REGULER dan Pelanggan FASUM.
+- REGULER: ID otomatis W001, W002, dan seterusnya; tarif Rp100.000 + administrasi Rp5.000 = Rp105.000/bulan.
+- FASUM: ID otomatis F001, F002, dan seterusnya; tarif dan administrasi Rp0.
+- Pembuatan tagihan manual maupun otomatis hanya untuk REGULER.
+- Data pelanggan lama dengan ID berawalan F akan diklasifikasikan sebagai FASUM. Data lain menjadi REGULER.
+- Data tagihan dan pembayaran lama tidak dihapus. Kuitansi mengambil rincian tarif dari tagihan terkait.
+- Login admin, Supabase Auth, sinkronisasi realtime, laporan, ekspor CSV, dan backup tetap dipertahankan.
+
+LANGKAH PEMASANGAN
+1. UNDUH BACKUP dari menu Pengaturan aplikasi lama sebelum mengganti file.
+2. Buka Supabase Dashboard > SQL Editor.
+3. Jalankan seluruh isi file supabase_wifi_payment.sql. SQL ini menambah kolom kategori dan metadata pelanggan, serta mempertahankan tabel dan riwayat yang ada.
+4. Unggah wifi_payment_online.html ke repository GitHub, ganti nama menjadi index.html jika GitHub Pages Anda memakai index.html sebagai halaman utama.
+5. Pastikan folder assets beserta file logo dan favicon yang dirujuk HTML tetap tersedia di repository: assets/karang-taruna-mustika.png dan assets/karang-taruna-mustika-favicon.png.
+6. Buka aplikasi dari GitHub Pages dan masuk menggunakan akun admin Supabase yang sudah terdaftar.
+7. Periksa data pelanggan, tagihan, dan pembayaran setelah login.
+
+CATATAN PEMBAYARAN
+- File sumber yang diunggah hanya menyediakan pilihan metode “QRIS (dicatat manual)”; tidak memuat gambar/kode QRIS.
+- File sumber juga tidak memuat nomor rekening atau nama pemilik rekening SeaBank. Karena itu, detail QRIS dan SeaBank tidak dibuat-buat atau diubah. Tambahkan aset/detail resmi tersebut jika ingin menampilkan QRIS atau rekening di pop-up.
+
+KEAMANAN
+- Jangan pernah menaruh Supabase service_role/secret key di HTML atau repository publik. File aplikasi memakai publishable key dan akses data tetap dibatasi oleh RLS serta profil admin.
+- Jangan hapus tabel atau menjalankan reset database. Jalankan SQL migrasi di atas pada proyek Supabase yang sama.
