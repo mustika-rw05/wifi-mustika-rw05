@@ -1,0 +1,13 @@
+PANDUAN WIFI KARANG TARUNA MUSTIKA
+
+1. Buka aplikasi melalui HTTPS dan masuk dengan email serta kata sandi akun Supabase Auth. Akun harus mempunyai profil dengan role admin.
+2. Di Pengaturan, pilih Unduh Backup untuk menyimpan salinan JSON data yang dimuat di aplikasi. Unduhan tidak tersedia selama sinkronisasi berlangsung atau setelah sinkronisasi gagal.
+3. Pilih Pulihkan Backup dan buka file JSON lama untuk memeriksa jumlah pelanggan, tagihan, dan pembayaran. Periksa juga peringatan tentang ID kosong, duplikat, atau referensi yang hilang dari file.
+4. Bandingkan hitungan tersebut dengan data yang diharapkan, termasuk 28 pelanggan. Pemeriksaan berlangsung di browser dan tidak mengimpor, menimpa, atau menghapus data Supabase.
+5. Simpan file lama dan unduhan baru secara terpisah. Keduanya dapat memuat informasi pribadi pelanggan; jangan unggah ke tempat publik.
+
+CATATAN PENTING
+- HTML hanya memakai kunci publishable, bukan Supabase Secret Key. RLS harus membatasi akses data ke administrator.
+- File supabase_wifi_payment.sql adalah referensi skema. Jangan jalankan ulang terhadap data aktif untuk memulihkan backup JSON.
+- Sebelum publikasi, cocokkan jumlah data setelah login di Android dan komputer. Gunakan data uji terpisah jika perlu menguji operasi tambah, edit, atau hapus.
+- Menonaktifkan pelanggan melalui aplikasi mempertahankan riwayat tagihan dan pembayarannya.
