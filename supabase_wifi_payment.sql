@@ -7,9 +7,10 @@ create table if not exists public.profiles (
 );
 create table if not exists public.customers (
   id text primary key, code text not null unique, name text not null,
+  category text not null default 'REGULER' check (category in ('REGULER','FASUM')),
   plan text not null default '200 Mbps', price numeric(14,2) not null default 100000,
   admin_fee numeric(14,2) not null default 5000, phone text, active boolean not null default true,
-  address text, created_at timestamptz not null default now()
+  address text, rt text, installation_date date, installation_note text, created_at timestamptz not null default now()
 );
 create table if not exists public.bills (
   id text primary key, code text not null unique,
@@ -31,13 +32,27 @@ create table if not exists public.app_settings (
   updated_at timestamptz not null default now()
 );
 
--- Penyesuaian bila tabel sebelumnya sudah dibuat dengan kolom berbeda.
+-- Penyesuaian aman untuk tabel customers yang sudah ada.
+alter table public.customers add column if not exists category text not null default 'REGULER';
+-- ID lama berawalan F otomatis diklasifikasikan sebagai FASUM.
+update public.customers set category='FASUM' where upper(code) like 'F%' and category<>'FASUM';
+update public.customers set category='REGULER' where category is null or category not in ('REGULER','FASUM');
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname='customers_category_check' and conrelid='public.customers'::regclass) then
+    alter table public.customers add constraint customers_category_check check (category in ('REGULER','FASUM'));
+  end if;
+end $$;
 alter table public.customers add column if not exists plan text not null default '200 Mbps';
 alter table public.customers add column if not exists price numeric(14,2) not null default 100000;
 alter table public.customers add column if not exists admin_fee numeric(14,2) not null default 5000;
 alter table public.customers add column if not exists phone text;
 alter table public.customers add column if not exists active boolean not null default true;
 alter table public.customers add column if not exists address text;
+alter table public.customers add column if not exists rt text;
+alter table public.customers add column if not exists installation_date date;
+alter table public.customers add column if not exists installation_note text;
+-- FASUM selalu gratis; riwayat tagihan/pembayaran lama tidak dihapus.
+update public.customers set price=0, admin_fee=0 where category='FASUM';
 alter table public.bills add column if not exists tariff numeric(14,2) not null default 100000;
 alter table public.bills add column if not exists admin_fee numeric(14,2) not null default 5000;
 alter table public.bills add column if not exists amount numeric(14,2) not null default 105000;
